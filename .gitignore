@@ -1,0 +1,12 @@
+.venv
+.venv-1
+__pycache__
+.pytest_cache
+*.pyc
+*.pyo
+*.pyd
+.vscode
+.env
+.vscode/*
+init.py
+node_modules

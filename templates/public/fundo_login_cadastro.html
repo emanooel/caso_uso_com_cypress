@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="static/img/favicon.ico" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Fontes -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+    <!--  -->
+    <link rel="stylesheet" href="/static/css/public/style_fundo_login_cadastro.css">
+    {% block head %}
+    {% endblock %}
+    <title>Tokaki {% block titulo %}{% endblock %}</title>
+</head>
+<body class="body_mosaico">
+    <div class="fundo_mosaico">
+        <div class="mosaico">
+            <img src="/static/img/mosaico/img15.jpg" alt="">
+            <img src="/static/img/mosaico/img17.jpg" alt="">
+            <img src="/static/img/mosaico/img21.jpg" alt="">
+            <img src="/static/img/mosaico/img22.jpg" alt="">
+            <img src="/static/img/mosaico/img23.jpg" alt="">
+            <img src="/static/img/mosaico/img24.jpg" alt="">
+            <img src="/static/img/mosaico/img25.jpg" alt="">
+            <img src="/static/img/mosaico/img26.jpg" alt="">
+            <img src="/static/img/mosaico/img27.jpg" alt="">
+            <img src="/static/img/mosaico/img28.jpg" alt="">
+            <img src="/static/img/mosaico/img29.jpg" alt="">
+            <img src="/static/img/mosaico/img30.jpg" alt="">
+            <img src="/static/img/mosaico/img31.jpg" alt="">
+            <img src="/static/img/mosaico/img15.jpg" alt="">
+            <img src="/static/img/mosaico/img17.jpg" alt="">
+            <img src="/static/img/mosaico/img19.jpg" alt="">
+            <img src="/static/img/mosaico/img20.jpg" alt="">
+            <img src="/static/img/mosaico/img32.jpg" alt="">
+        </div>
+    </div>
+    <main>
+        {% block conteudo %}
+        {% endblock %}
+    </main>
+    <footer>
+        <div class="container text-center mt-5 text height-auto">
+            <p class="text-muted">© 2025 Tokaki. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <script src="https://www.google.com/recaptcha/api.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/zxcvbn/4.4.2/zxcvbn.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="/static/js/modulo_cadastro.js"></script>
+    {% block scripts %}
+    {% endblock %}
+</body>

@@ -1,0 +1,91 @@
+{% block titulo%} | Perfil {% endblock %}
+{% extends "/public/navbar_footer.html" %}
+{% block head %}
+<link rel="stylesheet" href="/static/css/usuario/style_perfil.css">
+{% endblock %}
+{% block conteudo %}
+{% if perfil_usuario.foto_banner %}
+<section class="cover-photo position-relative" style="background: url('{{perfil_usuario.foto_banner}}');">
+  <!-- Mudar essa porra depois -->
+  <a href="/perfil/alterar-banner" class="position-absolute bottom-0 end-0 m-3 btn btn-primary">Editar banner</a>
+</section>
+{% else %}
+<section class="cover-photo position-relative" style="background: url('/static/img/mosaico/img10.jpg');">
+  <!-- Mudar essa porra depois -->
+  <a href="/perfil/alterar-banner" class="position-absolute bottom-0 end-0 m-3 btn btn-primary">Editar banner</a>
+</section>
+{% endif %}
+<section class="profile">
+  <div class="profile-picture-wrapper">
+    {% if perfil_usuario.foto_perfil %}
+    <img src="{{perfil_usuario.foto_perfil}}" alt="Foto do músico" class="profile-picture">
+    {% else %}
+    <img src="/static/img/profile_icon.jpg" alt="Foto do músico" class="profile-picture">
+    {% endif %}
+
+    <!-- Overlay com ícone -->
+    <div class="overlay">
+      <i class="bi bi-pencil-fill"></i>
+    </div>
+  </div>
+
+  <div class="profile-info">
+    <h2>{{perfil_usuario.nome + ' ' + perfil_usuario.sobrenome }}</h2>
+    <h4>@{{perfil_usuario.nome_usuario}}</h4>
+    {% if perfil_usuario.id_cidade.id%}
+    <p><i class="bi bi-geo-alt"></i> {{perfil_usuario.id_cidade.nome}} - {{perfil_usuario.id_cidade.id_uf.sigla}}</p>
+    {% else %}
+    <p><i>O usuário não se localizou</i></p>
+    {% endif %}
+
+  </div>
+  <section class="edit-info">
+    <a href="/perfil/alterar-dados"><button class="edit-button">EDITAR PERFIL</button>
+    </a>
+  </section>
+</section>
+<section class="main-content">
+  <div class="about">
+    <h3>Sobre Mim</h3>
+    {% if perfil_usuario.descricao %}
+    <p>{{perfil_usuario.descricao}}</p>
+    {% else %}
+    <p class="opacity-75"><i>Sem nenhuma descrição.</i></p>
+    {% endif %}
+  </div>
+</section>
+<section>
+  <div class="container-galeria">
+    <h3>GALERIAS</h3>
+    {% if galerias%}
+    <div class="row row-cols-1 row-cols-md-3 g-4 cards-container">
+      {% for galeria in galerias%}
+      <div class="col">
+        <div class="card">
+          <img src="{{galeria.capa}}" class="card-img-top" alt="Festival da Polenta 2024">
+          <div class="card-body">
+            <h5 class="card-title">{{galeria.nome}}</h5>
+            {% if galeria.quantidade_fotos %}
+            <p class="card-text">{{galeria.quantidade_fotos}} fotos - {{galeria.data_criacao}}</p>
+            {% else %}
+            <p class="card-text">Nenhuma foto - {{galeria.data_criacao}}</p>
+            {% endif %}
+            <a href="/musico/galerias/detalhes/{{galeria.id}}" class="btn btn-custom">Ver Galeria</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      {% endif%}
+      <!-- Footer da Galeria -->
+      <!-- <div class="galeria-footer">
+    <p>não existem mais galerias</p>
+    <button class="add-gallery-btn">ADICIONAR GALERIA</button>
+  </div> -->
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js"></script>
+{% endblock %}

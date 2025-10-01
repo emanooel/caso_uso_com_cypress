@@ -1,0 +1,139 @@
+{% extends "/public/navbar_footer.html" %}
+{% block titulo %} | Alterar perfil {% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/css/usuario/style_alterar_dados.css">
+{% endblock %}
+{% block conteudo %}
+<section class="cover-photo">
+</section>
+<div class="container my-3">
+    {% if mensagem %}
+    <div class="alert alert-{{ tipo_msg }} alert-dismissible fade show" role="alert">
+        {{ mensagem }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endif %}
+</div>
+<div class="container my-5">
+    <form class="formulario" action="/perfil/alterar-dados" method="post">
+        <div class="linha row">
+            <div class="col-3 mb-3">
+                <label for="nome" class="titulo-form">Nome</label>
+                <input type="text" class="form-control" id="nome" name="nome" value="{{dados_usuario.nome}}"
+                    placeholder="Digite seu nome" required>
+            </div>
+            <div class="col-5 mb-3">
+                <label for="sobrenome" class="titulo-form">Sobrenome</label>
+                <input type="text" class="form-control" id="sobrenome" name="sobrenome" value="{{ dados_usuario.sobrenome}}"
+                    placeholder="Digite seu sobrenome" required>
+            </div>
+            <div class="col-4 mb-3">
+                <label for="nome_usuario" class="titulo-form">Nome de usuário</label>
+                <input type="text" class="form-control" id="nome_usuario" name="nome_usuario"
+                    value="{{  dados_usuario.nome_usuario }}" placeholder="Escolha um nome de usuário" required>
+            </div>
+        </div>
+        <div class="linha row">
+            <div class="col-4 mb-3">
+                <label for="email" class="titulo-form">E-mail</label>
+                <input type="email" class="form-control" id="email" name="email" value="{{dados_usuario.email}}"
+                    placeholder="Digite seu e-mail" required>
+            </div>
+            <div class="col-2 mb-3">
+                <label for="cpf" class="titulo-form">CPF</label>
+                <input type="text" class="form-control" id="cpf" name="cpf" value="{{dados_usuario.cpf or ''}}"
+                    placeholder="XXX.XXX.XXX-XX">
+            </div>
+            <div class="col-2 mb-3">
+                <label for="telefone" class="titulo-form">Telefone</label>
+                <input type="text" class="form-control" id="telefone" name="telefone" value="{{dados_usuario.telefone or ''}}"
+                    placeholder="(XX) XXXXX-XXXX">
+            </div>
+            <div class="col-2 mb-3">
+                <label for="data_nascimento" class="titulo-form">Data de Nascimento</label>
+                <input type="text" class="form-control" id="data_nascimento" name="data_nascimento"
+                    value="{{dados_usuario.data_nascimento or ''}}" placeholder="DD/MM/AAAA">
+            </div>
+            <div class="col-2 mb-3">
+                <label for="genero" class="titulo-form">Gênero</label>
+                <select class="form-select" id="genero" name="genero">
+                    <option disabled selected hidden>Selecionar gênero</option>
+                    <option value="masculino" {% if  dados_usuario.genero=='masculino' %}selected{% endif %}>Masculino</option>
+                    <option value="feminino" {% if  dados_usuario.genero=='feminino' %}selected{% endif %}>Feminino</option>
+                    <option value="outro" {% if  dados_usuario.genero=='outro' %}selected{% endif %}>Outro</option>
+                </select>
+            </div>
+        </div>
+        <div class="linha row">
+            <div class="col-2 mb-3">
+                <label for="cep" class="titulo-form">CEP</label>
+                <input type="text" class="form-control" id="cep" name="cep" value="{{dados_usuario.cep or ''}}"
+                    placeholder="XXXXX-XXX">
+            </div>
+            <div class="col-5 mb-3">
+                <label for="logradouro" class="titulo-form">Rua</label>
+                <input type="text" class="form-control" id="logradouro" name="logradouro"
+                    value="{{dados_usuario.logradouro or ''}}" placeholder="Digite sua rua">
+            </div>
+            <div class="col-1 mb-3">
+                <label for="numero" class="titulo-form">Nº</label>
+                <input type="text" class="form-control" id="numero" name="numero" value="{{dados_usuario.numero or ''}}"
+                    placeholder="Nº">
+            </div>
+            <div class="col-4 mb-3">
+                <label for="bairro" class="titulo-form">Bairro</label>
+                <input type="text" class="form-control" id="bairro" name="bairro" value="{{dados_usuario.bairro or ''}}"
+                    placeholder="Digite seu bairro">
+            </div>
+        </div>
+        <div class="linha row">
+            <div class="col-6 mb-3">
+                <label for="cidade" class="titulo-form">Cidade</label>
+                <input type="text" class="form-control" id="cidade" name="cidade" value="{{dados_usuario.id_cidade.nome or ''}}"
+                    placeholder="Digite sua cidade">
+            </div>
+            <div class="col-2 mb-3">
+                <label for="estado" class="titulo-form">Estado</label>
+                <select class="form-select" id="estado" name="estado">
+                    <option disabled selected hidden>Selecionar o estado</option>
+                    {% for uf in ufs %}
+                    <option value="{{uf.id}}" {% if  dados_usuario.id_cidade and  dados_usuario.id_cidade.id_uf.id==uf.id %}selected{%
+                        endif %}>{{uf.nome}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-4 mb-3">
+                <label for="complemento" class="titulo-form">Complemento</label>
+                <input type="text" class="form-control" id="complemento" name="complemento"
+                    value="{{dados_usuario.complemento or ''}}" placeholder="Opcional">
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="sobre" class="titulo-form">Sobre mim</label>
+            <textarea class="form-control" id="descricao" name="descricao"
+                placeholder="Fale um pouco sobre você...">{{dados_usuario.descricao or ''}}</textarea>
+        </div>
+
+        {% if  dados_usuario.tipo_usuario == 'musico'%}
+        <div class="mb-3">
+            <label for="categorias" class="titulo-form">Minhas categorias</label>
+            <select class="form-select" id="categorias" name="categorias">
+                <option disabled selected hidden>Selecionar categorias</option>
+            </select>
+        </div>
+        {% endif %}
+
+        <div class="acoes">
+            <a class="link-editar"><i class="bi bi-pencil-square"></i> Alterar foto de perfil</a>
+            <a class="link-editar"><i class="bi bi-pencil-square"></i> Alterar foto de capa</a>
+        </div>
+        <div class="d-flex justify-content-center">
+            <button type="submit">CONFIRMAR</button>
+            <a href="/perfil" class="btn btn-primary">CANCELAR</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/usuario/modulo_alterar_dados.js"></script>
+{% endblock %}

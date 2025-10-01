@@ -1,0 +1,26 @@
+{% extends "/public/navbar_footer.html" %}
+{% block head %}
+<link rel="stylesheet" href="/static/css/usuario/style_alterar_foto_perfil.css">
+{% endblock %}
+{% block conteudo %}
+{% if mensagem %}
+<div class="alert alert-{{ tipo_msg }} alert-dismissible fade show" role="alert">
+  {{ mensagem }}
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endif %}
+<div class="container pt-5 mt-5">
+  <form action="/perfil/alterar-banner" method="post" enctype="multipart/form-data">
+    <div class="mb-2">
+       <label for="url" class="form-label">Foto</label>
+       <label for=""></label>
+      <input type="file" class="form-control " id="foto_banner" name="foto_banner" accept="image/*" required>
+    </div>
+    <center>
+      <button type="submit" class="btn btn-sm btn-outline-primary">
+        <i class="bi-camera"></i>Enviar foto
+      </button>
+    </center>
+  </form>
+</div>
+{% endblock %}

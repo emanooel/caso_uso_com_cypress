@@ -1,0 +1,135 @@
+:root {
+  --fonte-base: 'Open Sans', sans-serif;
+  --fonte-destaque: 'Bebas Neue', sans-serif;
+  --cor-1: #b08968;
+  --cor-2: #7f5539;
+  --cor-3: #3d291b;
+  --cor-4: #e6ccb2;
+  --cor-5: #212529;
+  --cor-6: #af3e51;
+}
+
+body {
+  font-family: var(--fonte-destaque);
+}
+
+select {
+  font-family: var(--fonte-base);
+}
+
+hr {
+  color: var(--cor-2);
+}
+
+a {
+  color: var(--cor-5);
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+.subtitulo {
+  font-family: var(--fonte-base);
+  font-size: 1em;
+  color: var(--cor-1);
+  text-align: center;
+  margin-top: 0;
+}
+
+.check {
+  display: flex;
+  gap: 50px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.titulo-form {
+  font-family: var(--fonte-destaque);
+  font-size: 1.2em;
+}
+
+.imagens-login {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.formulario {
+  background-color: white;
+  font: var(--fonte-base);
+  padding: 15px;
+  border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.form-control {
+  font-family: var(--fonte-base);
+}
+
+.botao {
+  font-family: var(--fonte-destaque);
+  color: var(--cor-4);
+  background-color: var(--cor-2);
+}
+
+.botao:hover {
+  background-color: var(--cor-1);
+  color: var(--cor-3);
+}
+
+.aviso-final {
+  font-size: 0.8em;
+  color: var(--cor-5);
+  opacity: 0.6;
+  margin-top: 10px;
+}
+
+.esqueceu-senha {
+  font-family: var(--fonte-destaque);
+  margin-left: 4px;
+  margin-top: 10px;
+  font-size: 1em;
+  color: var(--cor-2);
+}
+
+.esqueceu-senha {
+  font-family: var(--fonte-base);
+  margin-top: 2em;
+}
+
+.form-check-input:checked {
+  background-color: var(--cor-1);
+  border-color: var(--cor-1);
+}
+
+.form-check-label {
+  font-family: var(--fonte-base);
+}
+
+.erro-mensagem {
+  font-family: var(--fonte-base);
+  color: var(--cor-6);
+  /* Força sobrescrever Bootstrap */
+  font-size: 0.85em;
+  margin-top: 15px;
+}
+
+#toggleSenha {
+  border-color: #dfe3e6;
+  background-color: white;
+  color: #495057;
+  transition: none;
+}
+
+#toggleSenha:hover,
+#toggleSenha:focus,
+#toggleSenha:active {
+  background-color: white;
+  border-color: #dfe3e6;
+  color: #495057;
+  box-shadow: none;
+  outline: none;
+}

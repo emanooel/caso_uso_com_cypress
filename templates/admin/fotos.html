@@ -1,0 +1,44 @@
+{% extends "/admin/base.html" %}
+{% block titulo %} {{ titulo_pagina }} {% endblock %}
+{% block conteudo %}
+{% if mensagem %}
+<div class="alert alert-{{ tipo_msg }} alert-dismissible fade show" role="alert">
+    {{ mensagem }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endif %}
+<h2 class="mb-4">Solicitações de upload de foto</h2>
+{% if fotos %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id da foto</th>
+            <th>Músico</th>
+            <th>Email do músico</th>
+            <th>Nome de usuário do músico</th>
+            <th>Nome da galeria</th>
+            <th class="text-center">Ação</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for foto in fotos %}
+        {% set musico = foto.id_galeria.id_musico.id%}
+        <tr>
+            <td>{{foto.id}}</td>
+            <td>{{musico.nome}} {{musico.sobrenome}}</td>
+            <td>{{musico.email}}</td>
+            <td>{{musico.nome_usuario}}</td>
+            <td>{{foto.id_galeria.nome}}</td>
+            <td class="text-center">
+                <a href="/admin/fotos/moderar/?foto={{foto.id}}&musico={{musico.id}}" class="btn btn-success">Analisar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-warning mt-2" role="alert">
+    Nenhum upload de foto.
+</div>
+{% endif %}
+{% endblock %}

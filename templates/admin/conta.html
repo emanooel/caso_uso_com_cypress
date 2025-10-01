@@ -1,0 +1,216 @@
+{% extends "/admin/base.html" %}
+{% block titulo %} {{ titulo_pagina }} {% endblock %}
+{% block conteudo %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="list-group mb-3">
+                <a href="/admin/conta" class="list-group-item list-group-item-action active">
+                    <i class="bi-person"></i> Meus Dados
+                </a>
+                <a href="/admin/conta/alterar-senha" class="list-group-item list-group-item-action">
+                    <i class="bi-key"></i> Alterar Senha
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="d-flex justify-content-center">
+                        <img id="foto-atual" src="{{ usuario.foto_perfil or '/static/img/profile_icon.jpg' }}"
+                            class="rounded-circle mb-3"
+                            style="width: 150px; height: 150px; object-fit: cover; border: 3px solid #dee2e6;"
+                            alt="Foto do perfil">
+                    </div>
+
+                    <!-- Preview da nova foto -->
+                    <div id="preview-foto-container" style="display: none;">
+                        <div class="d-flex justify-content-center">
+                            <img id="preview-foto" src="" class="rounded-circle mb-2"
+                                style="width: 150px; height: 150px; object-fit: cover; border: 3px solid #28a745;"
+                                alt="Preview da nova foto">
+                        </div>
+                        <div class="small text-success mb-2">
+                            <i class="bi-check-circle"></i> Nova foto selecionada
+                        </div>
+                    </div>
+
+                    <h5>{{ usuario.nome }}</h5>
+                    <p class="text-muted">{{ usuario.perfil|title }}</p>
+
+                    <hr>
+
+                    <form action="/perfil/alterar-foto" method="post" enctype="multipart/form-data" id="form-foto">
+                        <div class="mb-2">
+                            <label for="foto_perfil" class="form-label small">Selecionar Nova Foto</label>
+                            <input type="file" class="form-control form-control-sm" id="foto_perfil" name="foto_perfil"
+                                accept="image/*">
+                            <div class="form-text small">JPG, JPEG ou PNG</div>
+                        </div>
+                        <button type="submit" class="btn btn-sm btn-outline-primary" id="btn-alterar" disabled>
+                            <i class="bi-camera"></i> Alterar Foto
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-cancelar"
+                            onclick="cancelarSelecao()" style="display: none;">
+                            <i class="bi-x"></i> Cancelar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Meus Dados</h4>
+                </div>
+                <div class="card-body">
+                    {% if request.query_params.get('sucesso') %}
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        Dados atualizados com sucesso!
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    {% endif %}
+
+                    {% if request.query_params.get('foto_sucesso') %}
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        Foto atualizada com sucesso!
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    {% endif %}
+
+                    {% if request.query_params.get('erro') == 'tipo_invalido' %}
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        Tipo de arquivo inválido! Use apenas JPG, JPEG ou PNG.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    {% endif %}
+
+                    {% if request.query_params.get('erro') == 'upload_falhou' %}
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        Erro ao fazer upload da foto. Tente novamente.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    {% endif %}
+
+                    {% if erro %}
+                    <div class="alert alert-danger" role="alert">
+                        {{ erro }}
+                    </div>
+                    {% endif %}
+
+                    <form method="post" action="/admin/conta/alterar/" id="form-cadastro">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="nome" class="form-label">Nome</label>
+                                    <input type="text" class="form-control" id="nome" name="nome"
+                                        value="{{ usuario.nome }}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="nome" class="form-label">Sobrenome</label>
+                                    <input type="text" class="form-control" id="sobrenome" name="sobrenome"
+                                        value="{{ usuario.sobrenome }}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="nome" class="form-label">Nome de usuário</label>
+                                    <input type="text" class="form-control" id="nome_usuario" name="nome_usuario"
+                                        value="{{ usuario.nome_usuario }}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="nome" class="form-label">CPF</label>
+                                    <input type="text" class="form-control" id="cpf" name="cpf"
+                                        value="{{ usuario.cpf}}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="nome" class="form-label">Telefone</label>
+                                    <input type="text" class="form-control" id="telefone" name="telefone"
+                                        value="{{ usuario.telefone}}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="nome" class="form-label">Email</label>
+                                    <input type="text" class="form-control" id="email" name="email"
+                                        value="{{ usuario.email }}">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi-check-lg"></i> Salvar Alterações
+                        </button>
+                        <a href="/" class="btn btn-secondary">
+                            <i class="bi-x-lg"></i> Cancelar
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const fotoInput = document.getElementById('foto_perfil');
+    const fotoAtual = document.getElementById('foto-atual');
+    const previewContainer = document.getElementById('preview-foto-container');
+    const previewFoto = document.getElementById('preview-foto');
+    const btnAlterar = document.getElementById('btn-alterar');
+    const btnCancelar = document.getElementById('btn-cancelar');
+
+    console.log('Botão desabilitado?', btnAlterar.disabled);
+
+    fotoInput.addEventListener('change', function(e) {
+        console.log('Arquivo selecionado:', e.target.files[0]);
+        const file = e.target.files[0];
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                fotoAtual.style.display = 'none';
+                previewFoto.src = e.target.result;
+                previewContainer.style.display = 'block';
+                btnAlterar.disabled = false;
+                btnAlterar.innerHTML = '<i class="bi-check"></i> Confirmar Alteração';
+                btnCancelar.style.display = 'inline-block';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            alert('Selecione apenas JPG, JPEG ou PNG.');
+            cancelarSelecao();
+        }
+    });
+
+    function cancelarSelecao() {
+        fotoInput.value = '';
+        fotoAtual.style.display = 'block';
+        previewContainer.style.display = 'none';
+        btnAlterar.disabled = true;
+        btnAlterar.innerHTML = '<i class="bi-camera"></i> Alterar Foto';
+        btnCancelar.style.display = 'none';
+    }
+
+    window.cancelarSelecao = cancelarSelecao; 
+});
+</script>
+{% endblock %}

@@ -1,0 +1,15 @@
+# pip install -r .\requirements.txt
+# python -m venv .venv
+fastapi[standard]
+email-validator
+uvicorn[standard]
+jinja2
+pytest
+pytest-asyncio
+pytest-cov
+validate-docbr
+requests
+passlib[bcrypt]
+python-jose[cryptography]
+itsdangerous
+Pillow

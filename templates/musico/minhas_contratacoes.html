@@ -1,0 +1,94 @@
+{% extends "/public/navbar_footer.html" %}
+{% block head %}
+<link rel="stylesheet" href="/static/css/public/style_home.css">
+{% endblock %}
+{% block conteudo %}
+ <div class="header">
+    <div><strong>🎵 Logo</strong></div>
+    <nav>
+      <a href="#">Início</a>
+      <a href="#">Aulas Agendadas</a>
+      <a href="#">Minhas Contratações</a>
+      <a href="#">Sair</a>
+    </nav>
+  </div>
+
+  <div class="hero"></div>
+
+  <div class="container">
+    <h2>Minhas Contratações</h2>
+
+    <div class="section">
+      <h3>Em andamento</h3>
+      <div class="cards">
+        <div class="card">
+          <div class="arrow">➔</div>
+          <h3>Nome do Músico</h3>
+          <p><strong>Data:</strong> 10/09/2025</p>
+          <p><strong>Local:</strong> São Paulo - SP</p>
+          <p><strong>Status:</strong> Em andamento</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Aprovados</h3>
+      <div class="cards">
+        <div class="card">
+          <div class="arrow">➔</div>
+          <h3>Nome do Músico</h3>
+          <p><strong>Data:</strong> 12/09/2025</p>
+          <p><strong>Local:</strong> Rio de Janeiro - RJ</p>
+          <p><strong>Status:</strong> Aprovado</p>
+        </div>
+        <div class="card">
+          <div class="arrow">➔</div>
+          <h3>Nome do Músico</h3>
+          <p><strong>Data:</strong> 15/09/2025</p>
+          <p><strong>Local:</strong> Belo Horizonte - MG</p>
+          <p><strong>Status:</strong> Aprovado</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Concluídos</h3>
+      <div class="cards">
+        <div class="card">
+          <div class="arrow">➔</div>
+          <h3>Nome do Músico</h3>
+          <p><strong>Data:</strong> 01/08/2025</p>
+          <p><strong>Local:</strong> Curitiba - PR</p>
+          <p><strong>Status:</strong> Concluído</p>
+        </div>
+        <div class="card">
+          <div class="arrow">➔</div>
+          <h3>Nome do Músico</h3>
+          <p><strong>Data:</strong> 03/08/2025</p>
+          <p><strong>Local:</strong> Recife - PE</p>
+          <p><strong>Status:</strong> Concluído</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Não finalizados</h3>
+      <div class="cards">
+        <div class="card">
+          <div class="arrow">➔</div>
+          <h3>Nome do Músico</h3>
+          <p><strong>Data:</strong> 05/08/2025</p>
+          <p><strong>Local:</strong> Salvador - BA</p>
+          <p><strong>Status:</strong> Não finalizado</p>
+        </div>
+        <div class="card">
+          <div class="arrow">➔</div>
+          <h3>Nome do Músico</h3>
+          <p><strong>Data:</strong> 07/08/2025</p>
+          <p><strong>Local:</strong> Porto Alegre - RS</p>
+          <p><strong>Status:</strong> Não finalizado</p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

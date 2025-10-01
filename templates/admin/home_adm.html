@@ -1,0 +1,14 @@
+{% extends "/admin/base.html" %}
+{% block conteudo %}
+<div class="d-flex justify-content-center align-items-center mb-3 flex-column" style="min-height: 70vh;">
+  <h1 class="titulo">Olá, {{request.session.get('usuario').nome}}!</h1>
+  <ul>
+    <li><a href="/admin/administradores" class="text-decoration-none fs-1 text-black">Administradores</a></li>
+    <li> <a href="/admin/categorias" class="text-decoration-none fs-1 text-black">Categorias</a></li>
+    <li> <a href="/admin/servicos" class="text-decoration-none fs-1 text-black">Serviços</a></li>
+    <li> <a href="/admin/fotos" class="text-decoration-none fs-1 text-black">Fotos</a></li>
+    <li> <a href="/admin/conta" class="text-decoration-none fs-1 text-black">Gerenciar conta</a></li>
+    <li><a href="/logout" class="text-decoration-none fs-1 text-black">Sair</a></li>
+  </ul>
+</div>
+{% endblock %}

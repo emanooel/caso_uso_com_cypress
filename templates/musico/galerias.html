@@ -1,0 +1,35 @@
+{% extends "/public/navbar_footer.html" %}
+{% block head %}
+<link rel="stylesheet" href="/static/css/public/style_catalogo.css">
+{% endblock %}
+{% block conteudo %}
+{% if mensagem %}
+<h1 class="text-center">{{mensagem}}</h1>
+{% endif %}
+{% if galerias %}
+<div class="p-5 mt-5">
+  <a href="/musico/galerias/cadastrar" class="ms-auto">Cadastrar</a>
+  <a href="/musico/galerias/alterar" class="ms-auto">Alterar</a>
+  <a href="/musico/galerias/excluir" class="ms-auto">Excluir</a>
+  {% for galeria in galerias %}
+  <div class="card mb-3 shadow-sm p-3">
+    <div class="row g-0 align-items-center">
+      <div class="col-auto">
+        <img src="{{foto_capa}}" class="img-fluid rounded-circle" alt="galeria" width="100">
+      </div>
+      <div class="col">
+        <div class="card-body">
+          <h5 class="card-title">{{galeria.nome}}</h5>
+          <p class="card-text text-truncate">
+            {{galeria.descricao}}
+          </p>
+        </div>
+      </div>
+    </div>
+    <a href="/musico/galerias/detalhes/{{galeria.id}}" class="btn btn-primary"
+      style="position: relative; top: 0; right: 0;">Detalhes</a>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

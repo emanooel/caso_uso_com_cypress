@@ -1,0 +1,31 @@
+{% extends "/admin/base.html" %}
+{% block titulo %} {{ titulo_pagina }} {% endblock %}
+{% block head %}
+<link rel="stylesheet" href="static/css/admin/style_administradores.css">
+{% endblock %}
+{% block conteudo %}
+<div class=" form-inserir d-flex justify-content-center align-items-center">
+  <form action="/admin/servicos/alterar/{{servico.id}}" method="post" class="w-50">
+    <h1 class="text-center mb-3">Alterar nome do servico de id {{servico.id}}</h1>
+    <div class="mb-3 w-100">
+      <div class="row">
+        <div class="col mb-3">
+          <label for="nome" class="titulo-form">Nome atual do serviço</label>
+          <input class="form-control" type="text" placeholder="{{servico.nome}}" aria-label="Disabled input example"
+            disabled>
+        </div>
+        <div class="col mb-3">
+          <label for="nome" class="titulo-form">Nome novo</label>
+          <input type="text" class="form-control" id="nome" name="nome" placeholder="Nome atualizado" required>
+        </div>
+      </div>
+    </div>
+    <center>
+      <button type="submit" class="btn btn-primary">Atualizar</button>
+    </center>
+    {% if mensagem %}
+    <div class="alert alert-info my-4 w-auto">{{ mensagem }}</div>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}

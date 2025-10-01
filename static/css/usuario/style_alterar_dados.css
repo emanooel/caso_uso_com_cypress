@@ -1,0 +1,113 @@
+:root {
+  --fonte-base: 'Open Sans', sans-serif;
+  --fonte-destaque: 'Bebas Neue', sans-serif;
+  --cor-1: #b08968;
+  --cor-2: #7f5539;
+  --cor-3: #3d291b;
+  --cor-4: #e6ccb2;
+  --cor-5: #e7d9cb;
+}
+
+body {
+  font-family: var(--fonte-base);
+  background: #f9f5f1;
+  color: #333;
+}
+
+label {
+  font-family: var(--fonte-destaque);
+}
+
+.profile-icon {
+  font-size: 20px;
+}
+
+/* Capa */
+.cover-photo {
+  background: url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4') no-repeat center;
+  background-size: cover;
+  height: 300px;
+}
+
+
+.submit-button {
+  left: 10%;
+  width: 300px;
+  margin-left: auto;
+  padding: 10px 20px;
+  background: var(--cor-3);
+  color: var(--cor-1);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: var(--fonte-base);
+  font-size: larger;
+  font-weight: bolder;
+}
+
+.reset-button {
+  right: 10%;
+  width: 300px;
+  margin-left: auto;
+  padding: 10px 20px;
+  background: var(--cor-1);
+  color: var(--cor-3);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: var(--fonte-base);
+  font-size: larger;
+  font-weight: bolder;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+
+
+
+.link-editar {
+  display: inline-block;
+  color: var(--cor-1);
+  text-decoration: none;
+  margin-right: 20px;
+  cursor: pointer;
+}
+
+.link-editar:hover {
+  opacity: 0.8;
+}
+
+.botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 5px;
+}
+
+.confirmar {
+  background-color: #6f4127;
+  color: white;
+}
+
+.cancelar {
+  background-color: #c7a081;
+  color: white;
+}
+
+.excluir {
+  background-color: #d92626;
+  color: white;
+  margin-left: auto;
+}
